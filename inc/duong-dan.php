@@ -1,0 +1,76 @@
+<?php
+/**
+ * Các trang cố định do theme tự hiển thị: có ngay khi bật theme, không cần tạo trang
+ * và không ghi gì vào cơ sở dữ liệu. Nội dung nằm trong thư mục views/.
+ */
+defined('ABSPATH') || exit;
+
+/** đường dẫn => [file trong views/, tiêu đề, mô tả] */
+function db_routes(): array {
+    static $r;
+    if ($r) return $r;
+    $r = [
+        've-chung-toi' => ['ve-chung-toi', 'Về DawnBridge', 'Câu chuyện, tầm nhìn, sứ mệnh và giá trị cốt lõi của DawnBridge.'],
+        'san-pham'     => ['san-pham', 'Sản phẩm', 'Các sản phẩm mang thương hiệu DawnBridge.'],
+        'lien-he'      => ['lien-he', 'Liên hệ', 'Thông tin liên hệ DawnBridge Việt Nam.'],
+    ];
+    foreach (db_product_list() as $slug => [$name]) {
+        $r["san-pham/$slug"] = ['san-pham-chi-tiet', $name, "$name: Website Online sẽ ra mắt sắp tới."];
+    }
+    return $r;
+}
+
+function db_path(): string {
+    $path = trim((string) wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/');
+    $base = trim((string) wp_parse_url(home_url(), PHP_URL_PATH), '/');
+    return $base !== '' && str_starts_with("$path/", "$base/") ? trim(substr($path, strlen($base)), '/') : $path;
+}
+
+/** Trang của theme đang được mở, hoặc null. */
+function db_view(): ?array {
+    $path = get_query_var('db_view');
+    return $path ? (db_routes()[$path] ?? null) : null;
+}
+
+add_filter('query_vars', fn($v) => [...$v, 'db_view']);
+
+add_filter('request', function ($vars) {
+    unset($vars['db_view']); // chỉ nhận từ đường dẫn, không nhận từ ?db_view=
+    if (is_admin()) return $vars;
+    $path = db_path();
+    return isset(db_routes()[$path]) ? ['db_view' => $path] : $vars;
+}, 99);
+
+add_action('parse_query', function ($q) {
+    if ($q->is_main_query() && $q->get('db_view')) $q->is_home = false;
+});
+add_filter('posts_pre_query', fn($posts, $q) => $q->is_main_query() && $q->get('db_view') ? [] : $posts, 10, 2);
+add_filter('pre_handle_404', fn($done, $q) => $q->get('db_view') ? true : $done, 10, 2);
+add_filter('redirect_canonical', fn($url) => db_view() ? false : $url);
+
+add_filter('template_include', function ($tpl) {
+    $v = db_view();
+    return $v ? get_template_directory() . "/views/$v[0].php" : $tpl;
+}, 99);
+
+function db_title(): string {
+    if (is_front_page()) return 'DawnBridge Việt Nam | Nâng đỡ cuộc sống, lan tỏa yêu thương';
+    $v = db_view();
+    return $v ? "$v[1] | DawnBridge Việt Nam" : '';
+}
+add_filter('pre_get_document_title', fn($t) => db_title() ?: $t, 99);
+
+// Trang do theme hiển thị không có dữ liệu cho plugin SEO, nên theme tự in mô tả và địa chỉ chuẩn.
+add_action('wp', function () {
+    $v = db_view();
+    if (!$v) return;
+    remove_all_actions('rank_math/head');
+    add_filter('wpseo_frontend_presenters', '__return_empty_array');
+    add_action('wp_head', function () use ($v) {
+        $url = db_url(get_query_var('db_view'));
+        printf('<meta name="description" content="%1$s">' . "\n" . '<link rel="canonical" href="%2$s">' . "\n" .
+            '<meta property="og:title" content="%3$s">' . "\n" . '<meta property="og:description" content="%1$s">' . "\n" .
+            '<meta property="og:url" content="%2$s">' . "\n" . '<meta property="og:image" content="%4$s">' . "\n",
+            esc_attr($v[2]), esc_url($url), esc_attr(db_title()), esc_url(db_asset('img/anh-me-con.webp')));
+    }, 1);
+});
