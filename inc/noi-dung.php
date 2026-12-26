@@ -2,13 +2,13 @@
 /** Dữ liệu và hàm hiển thị dùng chung. */
 defined('ABSPATH') || exit;
 
-/** Danh sách sản phẩm: đường dẫn => [tên, màu]. Thêm hoặc bớt sản phẩm tại đây. */
+/** Danh sách sản phẩm: đường dẫn => [tên, màu]. Đường dẫn khớp mã QR trên tờ rơi. Ảnh: assets/img/sp-{đường dẫn}.webp */
 function db_product_list(): array {
     return [
-        'caremil'  => ['CareMIL', '#1b8fd0'],
+        'care-mil' => ['CareMIL', '#1b8fd0'],
         'nura-zen' => ['Nura-Zen', '#009c8f'],
         'nura-fix' => ['Nura-Fix', '#ef7d00'],
-        'botani9'  => ['Botani9', '#8fb915'],
+        'botani-9' => ['Botani9', '#8fb915'],
     ];
 }
 
@@ -55,7 +55,7 @@ function db_products(string $skip = '', bool $big = false): void {
     printf('<div class="prods%s" style="--d:%d">', $big ? ' big' : '', count($list));
     foreach ($list as $slug => [$name, $color]) {
         $site = db_product_site($slug);
-        printf('<a class="prod" style="--c:%s" href="%s"><span class="pic">', esc_attr($color), esc_url($site ?: db_url("san-pham/$slug")));
+        printf('<a class="prod" style="--c:%s" href="%s"><span class="pic">', esc_attr($color), esc_url($site ?: db_url($slug)));
         db_img("sp-$slug.webp", $name);
         printf('</span><h3>%s</h3><span class="soon">%s</span></a>', esc_html($name), $site ? 'Xem website' : 'Sắp ra mắt');
     }

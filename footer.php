@@ -9,7 +9,7 @@
       } ?></ul></nav>
     <nav aria-label="Sản phẩm"><h2>Sản phẩm</h2><ul>
       <?php foreach (db_product_list() as $s => [$n]) {
-          printf('<li><a href="%s">%s</a></li>', esc_url(db_product_site($s) ?: db_url("san-pham/$s")), esc_html($n));
+          printf('<li><a href="%s">%s</a></li>', esc_url(db_product_site($s) ?: db_url($s)), esc_html($n));
       } ?></ul></nav>
     <div><h2>Kết nối</h2><ul>
       <li><a href="<?php echo esc_url(db_tel()); ?>"><?php echo esc_html(db_info('hotline')); ?></a></li>

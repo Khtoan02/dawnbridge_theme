@@ -15,7 +15,7 @@ function db_routes(): array {
         'lien-he'      => ['lien-he', 'Liên hệ', 'Thông tin liên hệ DawnBridge Việt Nam.'],
     ];
     foreach (db_product_list() as $slug => [$name]) {
-        $r["san-pham/$slug"] = ['san-pham-chi-tiet', $name, "$name: Website Online sẽ ra mắt sắp tới."];
+        $r[$slug] = ['san-pham-chi-tiet', $name, "$name: Website Online sẽ ra mắt sắp tới."];
     }
     return $r;
 }
@@ -52,6 +52,16 @@ add_filter('template_include', function ($tpl) {
     $v = db_view();
     return $v ? get_template_directory() . "/views/$v[0].php" : $tpl;
 }, 99);
+
+// Cách viết khác của link sản phẩm (kể cả link cũ /san-pham/...) chuyển về link chính.
+add_action('template_redirect', function () {
+    $path = preg_replace('#^san-pham/#', '', db_path());
+    $path = ['caremil' => 'care-mil', 'botani9' => 'botani-9'][$path] ?? $path;
+    if ($path !== db_path() && isset(db_product_list()[$path])) {
+        wp_safe_redirect(db_url($path), 301);
+        exit;
+    }
+}, 1);
 
 function db_title(): string {
     if (is_front_page()) return 'DawnBridge Việt Nam | Nâng đỡ cuộc sống, lan tỏa yêu thương';

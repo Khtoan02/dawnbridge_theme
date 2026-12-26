@@ -146,8 +146,8 @@ h3 { font-size: var(--t-lg); font-weight: 700; line-height: 1.4; }
 .prods.big .prod { width: calc((100% - 3 * var(--gap)) / 4); }
 .prods.big .pic { height: 300px; }
 .prods.big .pic img { --cao: 236px; }
-.prod .pic img[src*="sp-caremil"], .launch .pack[src*="sp-caremil"] { --ti-le: 1.16; }
-.prod .pic img[src*="sp-caremil"] { width: 94%; }
+.prod .pic img[src*="sp-care-mil"], .launch .pack[src*="sp-care-mil"] { --ti-le: 1.16; }
+.prod .pic img[src*="sp-care-mil"] { width: 94%; }
 
 /* Trang sắp ra mắt */
 .launch { --c: var(--orange); overflow: hidden; }

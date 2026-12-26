@@ -24,12 +24,12 @@ $db_li = function (string $path, string $label, bool $on = false) use ($db_path)
   <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav class="menu" id="menu" aria-label="Menu chính"><ul>
     <?php $db_li('', 'Trang chủ'); $db_li('ve-chung-toi', 'Về DawnBridge'); ?>
-    <li><details<?php echo str_starts_with($db_path, 'san-pham') ? ' class="on"' : ''; ?>><summary>Sản phẩm</summary><ul class="sub">
+    <li><details<?php echo $db_path === 'san-pham' || isset(db_product_list()[$db_path]) ? ' class="on"' : ''; ?>><summary>Sản phẩm</summary><ul class="sub">
       <?php $db_li('san-pham', 'Tất cả sản phẩm');
       foreach (db_product_list() as $slug => [$name]) {
           $site = db_product_site($slug);
           if ($site) printf('<li><a href="%s">%s</a></li>', esc_url($site), esc_html($name));
-          else $db_li("san-pham/$slug", $name);
+          else $db_li($slug, $name);
       } ?>
     </ul></details></li>
     <?php $db_li('tai-nguyen', 'Tài nguyên', is_single() || is_category() || is_home()); $db_li('lien-he', 'Liên hệ'); ?>
