@@ -217,6 +217,13 @@ button.link { padding: 0; border: 0; background: none; color: inherit; font: 600
 .cg-ho-so li::marker { color: var(--orange); }
 .cg-ho-so .link { margin-top: 14px; }
 
+/* Tiêu đề to, một dòng từ máy tính bảng trở lên */
+@media (min-width: 700px) {
+  .head.mot-dong { max-width: none; }
+  .mot-dong h2 { max-width: none; font-size: clamp(2.375rem, 4.2vw, 3.5rem); white-space: nowrap; }
+  .mot-dong .hl { display: inline; }
+}
+
 /* Khối chuyên gia ở Trang chủ và Về DawnBridge */
 .cg-hang { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
 .cg-hang li { position: relative; }

@@ -21,7 +21,7 @@
 </div>
 </div></section>
 <section class="section respect"><div class="wrap">
-  <div class="head center"><p class="eyebrow">Giá trị cốt lõi</p><h2>RESPECT, <span class="hl">ánh bình&nbsp;minh dẫn&nbsp;lối mỗi&nbsp;bước&nbsp;đi</span></h2></div>
+  <div class="head center mot-dong"><p class="eyebrow">Điều chúng tôi luôn gìn giữ</p><h2>Từ sự trân trọng <span class="hl">đến niềm tin yêu</span></h2></div>
   <?php get_template_part('parts/gia-tri'); ?>
 </div></section>
 <?php get_template_part('parts/chuyen-gia'); ?>
