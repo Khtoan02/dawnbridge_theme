@@ -39,7 +39,7 @@ add_action('wp_head', function () {
 
 // Bài cũ soạn bằng Flatsome: bỏ mã bố cục còn sót, giữ lại nội dung bên trong.
 add_filter('the_content', function ($html) {
-    return preg_replace('#\[/?(?:section|row|col|gap|ux_[a-z_]+)(?:\s[^\]]*)?\]#', '', $html);
+    return preg_replace('#\[/?(?:(?:section|row|col)(?:_inner)*|gap|button|featured_box|ux_[a-z_]+)(?:\s[^\]]*)?\]#', '', $html);
 }, 5);
 
 add_filter('excerpt_length', fn() => 28);

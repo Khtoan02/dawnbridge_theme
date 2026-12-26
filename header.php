@@ -32,7 +32,7 @@ $db_li = function (string $path, string $label, bool $on = false) use ($db_path)
           else $db_li($slug, $name);
       } ?>
     </ul></details></li>
-    <?php $db_li('tai-nguyen', 'Tài nguyên', is_single() || is_category() || is_home()); $db_li('lien-he', 'Liên hệ'); ?>
+    <?php $db_li('chuyen-gia', 'Chuyên gia'); $db_li('tai-nguyen', 'Tài nguyên', is_single() || is_category() || is_home()); $db_li('lien-he', 'Liên hệ'); ?>
   </ul></nav>
 </div></header>
 <main id="noi-dung">

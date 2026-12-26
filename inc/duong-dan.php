@@ -12,6 +12,7 @@ function db_routes(): array {
     $r = [
         've-chung-toi' => ['ve-chung-toi', 'Về DawnBridge', 'Câu chuyện, tầm nhìn, sứ mệnh và giá trị cốt lõi của DawnBridge.'],
         'san-pham'     => ['san-pham', 'Sản phẩm', 'Các sản phẩm mang thương hiệu DawnBridge.'],
+        'chuyen-gia'   => ['chuyen-gia', 'Chuyên gia', 'Đội ngũ chuyên gia đồng hành cùng DawnBridge.'],
         'lien-he'      => ['lien-he', 'Liên hệ', 'Thông tin liên hệ DawnBridge Việt Nam.'],
     ];
     foreach (db_product_list() as $slug => [$name]) {
@@ -55,6 +56,10 @@ add_filter('template_include', function ($tpl) {
 
 // Cách viết khác của link sản phẩm (kể cả link cũ /san-pham/...) chuyển về link chính.
 add_action('template_redirect', function () {
+    if (db_path() === 'list-chuyen-gia') { // trang chuyên gia cũ
+        wp_safe_redirect(db_url('chuyen-gia'), 301);
+        exit;
+    }
     $path = preg_replace('#^san-pham/#', '', db_path());
     $path = ['caremil' => 'care-mil', 'botani9' => 'botani-9'][$path] ?? $path;
     if ($path !== db_path() && isset(db_product_list()[$path])) {

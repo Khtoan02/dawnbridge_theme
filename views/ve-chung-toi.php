@@ -20,9 +20,9 @@
   <article><img src="<?php echo esc_url(db_asset('img/ic-su-menh.webp')); ?>" alt="" width="160" height="159" loading="lazy"><h3>Sứ mệnh</h3><strong>Kết nối. Tiếp sức. Đồng hành.</strong><p>Kết nối các ngành nghề liên quan để mang đến sự hỗ trợ và giải pháp thiết thực cho gia đình có trẻ đặc biệt.</p></article>
 </div>
 </div></section>
-<section class="section navy"><div class="wrap">
-  <div class="head"><p class="eyebrow">Giá trị cốt lõi</p><h2>RESPECT, <span class="hl">kim chỉ nam trong mọi việc chúng tôi làm.</span></h2></div>
-  <ul class="values"><li><b aria-hidden=true>R</b><small lang=en>Resourceful</small><h3>Tháo vát</h3><p>Luôn chủ động tìm ra vấn đề và đưa ra giải pháp.</p></li><li><b aria-hidden=true>E</b><small lang=en>Equality</small><h3>Bình đẳng</h3><p>Mọi người đều bình đẳng, bất kể giới tính, chủng tộc, vị trí hay điều kiện sức khoẻ.</p></li><li><b aria-hidden=true>S</b><small lang=en>Selfless</small><h3>Vị tha</h3><p>Sẵn sàng cho đi mà không cần nhận lại, đặt lợi ích cộng đồng lên trên lợi ích cá nhân.</p></li><li><b aria-hidden=true>P</b><small lang=en>Proactive</small><h3>Chủ động</h3><p>Chủ động giúp đỡ đồng nghiệp và cùng nhau hướng tới mục tiêu chung.</p></li><li><b aria-hidden=true>E</b><small lang=en>Emphasis on People</small><h3>Chú trọng con người</h3><p>Đặt con người vào trung tâm, coi trọng sự tín nhiệm giữa người với người.</p></li><li><b aria-hidden=true>C</b><small lang=en>Continuous Improvement</small><h3>Cải tiến không ngừng</h3><p>Nỗ lực để tốt hơn mỗi ngày, vì sự phát triển của cả cá nhân lẫn tập thể.</p></li><li><b aria-hidden=true>T</b><small lang=en>Teamwork</small><h3>Tinh thần đồng đội</h3><p>Xây dựng môi trường khuyến khích, quan tâm và hỗ trợ lẫn nhau.</p></li></ul>
+<section class="section respect"><div class="wrap">
+  <div class="head center"><p class="eyebrow">Giá trị cốt lõi</p><h2>RESPECT, <span class="hl">kim chỉ nam trong mọi việc chúng tôi làm.</span></h2></div>
+  <?php get_template_part('parts/gia-tri'); ?>
 </div></section>
 <div style="height:96px"></div>
 <?php get_template_part('parts/cta'); ?>

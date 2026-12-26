@@ -96,3 +96,12 @@ function db_posts(int $n): void {
     wp_reset_postdata();
     echo '</div>';
 }
+
+/** Chuyên gia: sửa, thêm, bớt trong inc/chuyen-gia.json; ảnh ở assets/img/chuyen-gia/. */
+function db_experts(): array {
+    return (array) json_decode((string) file_get_contents(__DIR__ . '/chuyen-gia.json'), true);
+}
+
+function db_expert_groups(): array {
+    return ['y-khoa' => 'Y khoa', 'giao-duc' => 'Giáo dục và tâm lý', 'tri-lieu' => 'Trị liệu', 'dinh-duong' => 'Dinh dưỡng'];
+}

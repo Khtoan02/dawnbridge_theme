@@ -15,3 +15,17 @@ document.querySelectorAll('img[src*="/deebe-"]').forEach((deebe) => {
   zone.addEventListener('pointerenter', () => deebe.classList.add('vui'));
   deebe.addEventListener('animationend', () => deebe.classList.remove('vui'));
 });
+
+// Chuyên gia: lọc theo lĩnh vực và mở hồ sơ.
+const filter = document.querySelector('.filter');
+if (filter) {
+  filter.hidden = false;
+  filter.addEventListener('click', (e) => {
+    const nut = e.target.closest('button');
+    if (!nut) return;
+    filter.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === nut));
+    document.querySelectorAll('.cg-list > li').forEach((li) => { li.hidden = nut.dataset.nhom !== '' && !li.dataset.nhom.split(' ').includes(nut.dataset.nhom); });
+  });
+  document.querySelectorAll('[data-mo]').forEach((b) => b.addEventListener('click', () => document.getElementById(b.dataset.mo).showModal()));
+  document.querySelectorAll('.cg-ho-so').forEach((d) => d.addEventListener('click', (e) => { if (e.target === d) d.close(); }));
+}
