@@ -12,7 +12,7 @@ function db_routes(): array {
     $r = [
         've-chung-toi' => ['ve-chung-toi', 'Về DawnBridge', 'Câu chuyện, tầm nhìn, sứ mệnh và giá trị cốt lõi của DawnBridge.'],
         'san-pham'     => ['san-pham', 'Sản phẩm', 'Các sản phẩm mang thương hiệu DawnBridge.'],
-        'chuyen-gia'   => ['chuyen-gia', 'Chuyên gia', 'Đội ngũ chuyên gia đồng hành cùng DawnBridge.'],
+        'chuyen-gia'   => ['chuyen-gia', 'Chuyên gia', 'Những chuyên gia đồng hành cùng DawnBridge.'],
         'lien-he'      => ['lien-he', 'Liên hệ', 'Thông tin liên hệ DawnBridge Việt Nam.'],
     ];
     foreach (db_product_list() as $slug => [$name]) {

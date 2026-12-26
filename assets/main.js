@@ -27,5 +27,7 @@ if (filter) {
     document.querySelectorAll('.cg-list > li').forEach((li) => { li.hidden = nut.dataset.nhom !== '' && !li.dataset.nhom.split(' ').includes(nut.dataset.nhom); });
   });
   document.querySelectorAll('[data-mo]').forEach((b) => b.addEventListener('click', () => document.getElementById(b.dataset.mo).showModal()));
+  const mo = /^#cg-[\w-]+$/.test(location.hash) && document.querySelector(location.hash); // link từ trang khác tới thẳng một hồ sơ
+  if (mo) mo.showModal();
   document.querySelectorAll('.cg-ho-so').forEach((d) => d.addEventListener('click', (e) => { if (e.target === d) d.close(); }));
 }

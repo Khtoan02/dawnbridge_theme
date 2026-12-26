@@ -40,6 +40,7 @@
     </ul></div>
   <div class="why-pic"><img src="<?php echo esc_url(db_asset('img/anh-gia-dinh.webp')); ?>" alt="Ba và con cùng chơi xếp vòng gỗ" width="1000" height="950" loading="lazy"><img src="<?php echo esc_url(db_asset('img/deebe-dung.webp')); ?>" alt="" width="460" height="656" class="deebe" loading="lazy"></div>
 </div></section>
+<?php get_template_part('parts/chuyen-gia'); ?>
 <section class="section"><div class="wrap">
   <div class="head-row"><div><p class="eyebrow">Tài nguyên cho gia đình</p><h2>Hiểu con hơn <span class="hl">qua từng bài viết.</span></h2></div><a class="btn" href="<?php echo esc_url(db_url('tai-nguyen')); ?>">Đọc tất cả bài viết<i aria-hidden="true"></i></a></div>
   <?php db_posts(3); ?>
