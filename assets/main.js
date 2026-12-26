@@ -69,3 +69,15 @@ if (ke) {
 
 // Mục lục: để trình duyệt tự cuộn (chừa chỗ cho menu dính ở trên) thay vì plugin, vốn làm tiêu đề bị menu che.
 document.addEventListener('click', (e) => { if (e.target.closest('.wpj-jtoc--item a')) e.stopPropagation(); }, true);
+
+// Quảng cáo video: tự chạy không tiếng khi hiện trên màn hình, tạm dừng khi cuộn qua. Chỉ áp dụng cho .db-qc-video, không đụng video trong bài.
+const qcVideo = document.querySelectorAll('.db-qc-video');
+if (qcVideo.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const xem = new IntersectionObserver((ds) => ds.forEach(({ target: v, isIntersecting }) => {
+    if (isIntersecting) { v.muted = true; v.play().catch(() => {}); } else v.pause();
+  }), { threshold: 0.25 });
+  qcVideo.forEach((v) => {
+    if (!('coDinh' in v.dataset)) v.addEventListener('loadedmetadata', () => { if (v.videoWidth) v.style.aspectRatio = v.videoWidth + '/' + v.videoHeight; });
+    xem.observe(v);
+  });
+}
