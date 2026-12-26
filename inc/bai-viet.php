@@ -36,7 +36,7 @@ function db_sidebar(): void {
     dynamic_sidebar('sidebar-main');
     $html = (string) apply_filters('db_sidebar', ob_get_clean());
     if (trim($html) !== '') {
-        echo db_giu_cho_quang_cao($html); // phpcs:ignore -- HTML do widget của WordPress in ra
+        echo db_video_quang_cao($html); // phpcs:ignore -- HTML do widget của WordPress in ra
     } else {
         echo '<section class="widget"><h2 class="widget-title">Bài viết mới</h2><ul>';
         foreach (db_latest(5) as $p) printf('<li><a href="%s">%s</a></li>', esc_url(get_permalink($p)), esc_html(get_the_title($p)));
@@ -61,15 +61,6 @@ $db_bo_ghim = fn() => wp_dequeue_script('q2w3_fixed_widget');
 add_action('wp_enqueue_scripts', $db_bo_ghim, PHP_INT_MAX);
 add_action('wp_footer', $db_bo_ghim, 19);
 
-/** Chừa đúng chỗ cho ảnh quảng cáo khi ảnh chưa tải (lazy load), để nội dung không bị nhảy. */
-function db_giu_cho_quang_cao(string $html): string {
-    $html = db_video_quang_cao($html);
-    return preg_replace_callback('#<img\b[^>]*\bfba-billboard-image\b[^>]*>#', function ($m) {
-        if (str_contains($m[0], ' style=') || !preg_match('#\swidth="(\d+)"#', $m[0], $w) || !preg_match('#\sheight="(\d+)"#', $m[0], $h) || !(int) $w[1] || !(int) $h[1]) return $m[0];
-        return '<img style="aspect-ratio:' . $w[1] . '/' . $h[1] . '"' . substr($m[0], 4);
-    }, $html) ?? $html;
-}
-add_filter('the_content', 'db_giu_cho_quang_cao', PHP_INT_MAX);
 
 /**
  * Quảng cáo loại "Video" (file MP4) của plugin Billboard Ads: hiện như banner động, tự chạy không tiếng, không có trình phát.
@@ -78,12 +69,14 @@ add_filter('the_content', 'db_giu_cho_quang_cao', PHP_INT_MAX);
  */
 function db_video_quang_cao(string $html): string {
     if (!str_contains($html, 'fba-video-box')) return $html;
-    $khung = '#(<div class="fba-billboard" id="fba-billboard-(\d+)"(?:(?!class="fba-billboard").)*?)<div class="fba-video-box[^"]*" style="padding-top:([\d.]+)%"><video controls><source src="([^"]+)"[^>]*>[^<]*</video></div>#s';
+    // Nới lỏng phần giữa: plugin mục lục (Joli) viết lại HTML của bài, thêm thẻ đóng </source>.
+    $khung = '#(<div class="fba-billboard" id="fba-billboard-(\d+)"(?:(?!class="fba-billboard").)*?)<div class="fba-video-box[^"]*" style="padding-top:\s*([\d.]+)%;?">\s*<video controls(?:="[^"]*")?>\s*<source src="([^"]+)"(?:(?!</video>).)*</video>\s*</div>#s';
     return preg_replace_callback($khung, function ($m) {
         $id = (int) $m[2];
-        $co_dinh = get_post_meta($id, '_billboard_video_size_preset', true) === 'custom';
+        $co = get_post_meta($id, '_billboard_video_size_preset', true);
+        $co_dinh = $co === 'custom';
         $bia = wp_get_attachment_image_src((int) get_post_meta($id, '_billboard_image', true), 'full');
-        $ti_le = !$co_dinh && !empty($bia[1]) && !empty($bia[2]) ? "$bia[1]/$bia[2]" : '100/' . $m[3];
+        $ti_le = !in_array($co, ['custom', 'horizontal', 'square'], true) && !empty($bia[1]) && !empty($bia[2]) ? "$bia[1]/$bia[2]" : '100/' . $m[3];
         $video = sprintf('<video class="db-qc-video" src="%s"%s aria-label="%s" style="aspect-ratio:%s" muted loop playsinline preload="%s" disablepictureinpicture disableremoteplayback%s></video>',
             esc_url($m[4]), $bia ? ' poster="' . esc_url($bia[0]) . '"' : '', esc_attr(get_the_title($id)), esc_attr($ti_le), $bia ? 'none' : 'metadata', $co_dinh ? ' data-co-dinh' : '');
         $link = get_post_meta($id, '_billboard_link', true);
@@ -93,3 +86,4 @@ function db_video_quang_cao(string $html): string {
         return $m[1] . $video;
     }, $html) ?? $html;
 }
+add_filter('the_content', 'db_video_quang_cao', PHP_INT_MAX);

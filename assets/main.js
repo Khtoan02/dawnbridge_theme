@@ -81,3 +81,11 @@ if (qcVideo.length && 'IntersectionObserver' in window && !matchMedia('(prefers-
     xem.observe(v);
   });
 }
+
+// LiteSpeed thay ảnh chưa tải bằng ô vuông 1x1: chừa đúng tỉ lệ để trang không co lại, mục lục nhảy đúng chỗ.
+document.querySelectorAll('img[data-lazyloaded][width][height]').forEach((i) => {
+  const w = +i.getAttribute('width'), h = +i.getAttribute('height');
+  if (!w || !h || i.style.aspectRatio || !i.src.startsWith('data:')) return;
+  i.style.aspectRatio = w + '/' + h;
+  i.addEventListener('load', () => { if (!i.src.startsWith('data:')) i.style.aspectRatio = ''; });
+});
