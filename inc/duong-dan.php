@@ -54,6 +54,30 @@ add_filter('template_include', function ($tpl) {
     return $v ? get_template_directory() . "/views/$v[0].php" : $tpl;
 }, 99);
 
+/**
+ * Bài viết nằm ở /blog/ thay cho /category/blog/, chuyên mục con ở /blog/ten-chuyen-muc/.
+ * Trả về tham số truy vấn, hoặc null khi đường dẫn không thuộc Blog.
+ */
+function db_blog_vars(string $path): ?array {
+    if (!preg_match('#^blog(?:/(?!page/|feed(?:/|$))([a-z0-9-]+))?(?:/page/(\d+)|/(feed)(?:/(?:rss2|atom))?)?$#', $path, $m)) return null;
+    $con = $m[1] ?? '';
+    if ($con !== '') {
+        $goc = get_category_by_slug('blog');
+        $muc = get_category_by_slug($con);
+        if (!$goc || !$muc || $muc->parent !== $goc->term_id) return null;
+    }
+    return array_filter(['category_name' => $con ?: 'blog', 'paged' => (int) ($m[2] ?? 0), 'feed' => $m[3] ?? '']);
+}
+add_filter('request', fn($vars) => is_admin() ? $vars : (db_blog_vars(db_path()) ?? $vars), 97);
+add_filter('redirect_canonical', fn($url) => db_blog_vars(db_path()) ? false : $url);
+add_filter('term_link', fn($url, $term, $tax) => $tax === 'category' ? preg_replace('#/category/blog(?=/|$)#', '/blog', $url, 1) : $url, 10, 3);
+add_action('template_redirect', function () {
+    if (!preg_match('#^category/(blog(?:/.*)?)$#', db_path(), $m)) return;
+    $q = (string) wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_QUERY);
+    wp_safe_redirect(db_url($m[1]) . ($q !== '' ? "?$q" : ''), 301);
+    exit;
+}, 1);
+
 // Cách viết khác của link sản phẩm (kể cả link cũ /san-pham/...) chuyển về link chính.
 add_action('template_redirect', function () {
     if (db_path() === 'list-chuyen-gia') { // trang chuyên gia cũ

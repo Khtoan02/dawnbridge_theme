@@ -31,3 +31,41 @@ if (filter) {
   if (mo) mo.showModal();
   document.querySelectorAll('.cg-ho-so').forEach((d) => d.addEventListener('click', (e) => { if (e.target === d) d.close(); }));
 }
+
+// Danh sách bài viết: thay số trang bằng nút Xem thêm, tải tiếp ngay tại chỗ. Tắt JavaScript thì vẫn còn số trang.
+const pager = document.querySelector('.pager');
+const ke = pager && pager.querySelector('a.next');
+if (ke) {
+  const posts = document.querySelector('.posts');
+  let url = ke.href;
+  const khung = document.createElement('div');
+  khung.className = 'xem-them';
+  khung.innerHTML = '<button class="btn" type="button"><span>Xem thêm bài viết</span><i aria-hidden="true"></i></button><p role="status"></p>';
+  const nut = khung.querySelector('button'), chu = nut.querySelector('span'), bao = khung.querySelector('p');
+  pager.replaceWith(khung);
+  nut.addEventListener('click', async () => {
+    nut.disabled = true;
+    chu.textContent = 'Đang tải…';
+    bao.textContent = '';
+    try {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error(r.status);
+      const trang = new DOMParser().parseFromString(await r.text(), 'text/html');
+      const co = new Set([...posts.children].map((a) => a.href));
+      const moi = [...trang.querySelectorAll('.posts > .post')].map((a) => document.adoptNode(a)).filter((a) => !co.has(a.href));
+      posts.append(...moi);
+      if (moi[0]) moi[0].focus({ preventScroll: true });
+      const tiep = trang.querySelector('.pager a.next');
+      if (tiep) url = new URL(tiep.getAttribute('href'), url).href;
+      else nut.remove();
+      bao.textContent = tiep ? '' : 'Bạn đã xem hết bài viết.';
+    } catch {
+      bao.textContent = 'Chưa tải được bài viết. Bạn bấm lại giúp nhé.';
+    }
+    nut.disabled = false;
+    chu.textContent = 'Xem thêm bài viết';
+  });
+}
+
+// Mục lục: để trình duyệt tự cuộn (chừa chỗ cho menu dính ở trên) thay vì plugin, vốn làm tiêu đề bị menu che.
+document.addEventListener('click', (e) => { if (e.target.closest('.wpj-jtoc--item a')) e.stopPropagation(); }, true);

@@ -17,7 +17,7 @@ function db_asset(string $path): string {
 }
 
 function db_url(string $path = ''): string {
-    if ($path === 'tai-nguyen') $path = 'category/blog';
+    if ($path === 'tai-nguyen') $path = 'blog';
     return home_url($path === '' ? '/' : "/$path/");
 }
 
@@ -64,7 +64,7 @@ function db_products(string $skip = '', bool $big = false): void {
 
 /** Một thẻ bài viết, dùng trong vòng lặp. */
 function db_post_card(): void {
-    printf('<a class="post" href="%s">', esc_url(get_permalink()));
+    printf('<a class="post" href="%s"><span class="post-pic">', esc_url(get_permalink()));
     $thumb = db_thumb('db-the');
     if ($thumb) {
         echo $thumb; // phpcs:ignore -- HTML ảnh do WordPress tạo
@@ -73,6 +73,9 @@ function db_post_card(): void {
         db_img('deebe-ngoi.webp');
         echo '</span>';
     }
+    echo '<span class="post-logo">';
+    db_img('logo.webp', '');
+    echo '</span></span>';
     printf('<div><time datetime="%s">%s</time><h3>%s</h3></div></a>', esc_attr(get_the_date('c')), esc_html(get_the_date('j/n/Y')), wp_kses_post(get_the_title()));
 }
 

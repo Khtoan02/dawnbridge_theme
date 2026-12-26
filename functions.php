@@ -6,6 +6,7 @@ require __DIR__ . '/inc/noi-dung.php';
 require __DIR__ . '/inc/duong-dan.php';
 require __DIR__ . '/inc/tuy-bien.php';
 require __DIR__ . '/inc/lien-he.php';
+require __DIR__ . '/inc/bai-viet.php';
 
 // Bài viết mẫu, chỉ chạy trên máy thử. Xoá thư mục demo/ khi không cần nữa.
 if (wp_parse_url(home_url(), PHP_URL_HOST) === 'wordpress.local' && is_file(__DIR__ . '/demo/demo.php')) {
@@ -41,6 +42,11 @@ add_action('wp_head', function () {
 add_filter('the_content', function ($html) {
     return preg_replace('#\[/?(?:(?:section|row|col)(?:_inner)*|gap|button|featured_box|ux_[a-z_]+)(?:\s[^\]]*)?\]#', '', $html);
 }, 5);
+
+// 12 bài mỗi lượt: chia hết cho lưới 3, 2 và 1 cột nên hàng nào cũng đủ.
+add_action('pre_get_posts', function ($q) {
+    if (!is_admin() && $q->is_main_query() && !$q->is_feed() && ($q->is_home() || $q->is_archive() || $q->is_search())) $q->set('posts_per_page', 12);
+});
 
 add_filter('excerpt_length', fn() => 28);
 add_filter('excerpt_more', fn() => '…');
