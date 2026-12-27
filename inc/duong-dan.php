@@ -109,6 +109,11 @@ add_action('wp', function () {
     if (!$v) return;
     remove_all_actions('rank_math/head');
     add_filter('wpseo_frontend_presenters', '__return_empty_array');
+    // Plugin SEO giữ luôn việc in thẻ <title>, tắt nó là mất tiêu đề, nên theme tự in một thẻ duy nhất.
+    add_action('wp_head', function () {
+        remove_action('wp_head', '_wp_render_title_tag', 1);
+        echo '<title>' . esc_html(db_title()) . "</title>\n";
+    }, 0);
     add_action('wp_head', function () use ($v) {
         $url = db_url(get_query_var('db_view'));
         printf('<meta name="description" content="%1$s">' . "\n" . '<link rel="canonical" href="%2$s">' . "\n" .

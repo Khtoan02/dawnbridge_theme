@@ -40,7 +40,24 @@
 .sp-quy { display: flex; gap: 32px; margin: 36px 0 0; }
 .sp-quy span + span { padding-left: 32px; border-left: 1px solid var(--c); }
 .sp-quy strong { display: block; font-size: 2.75rem; font-weight: 800; line-height: 1; color: var(--p); }
-.sp-hop img { width: 100%; }
+
+/* Linh vật Deebe: cùng nhịp chuyển động với các trang khác (main.css), di chuột vào thì nhảy lên */
+.sp-deebe { position: absolute; }
+.sp-deebe img { position: relative; display: block; width: 100%; animation: deebe-lo-lung 3.2s ease-in-out infinite; }
+.sp-deebe-dung img, .sp-deebe-ngoi img { animation: deebe-nhun-nhay 4.6s ease-in-out infinite; }
+.sp-san .sp-deebe { left: var(--dx); bottom: var(--dy); width: var(--dw); translate: -50% 0; }
+.sp-san .sp-deebe:not(.sp-deebe-bay)::before { content: ""; position: absolute; left: 4%; right: 4%; bottom: -4%; height: 13%; border-radius: 50%; background: radial-gradient(closest-side, rgba(24, 39, 73, .34), transparent); }
+.sp-nura-fix .sp-san { --dx: 80.5%; --dy: 13.5%; --dw: 10%; }
+.sp-nura-zen .sp-san { --dx: 55.8%; --dy: 14%; --dw: 9.4%; }
+.sp-botani-9 .sp-san { --dx: 82%; --dy: 44%; --dw: 11%; }
+.sp-hero .wrap, .sp-canh3d::after { pointer-events: none; }
+.sp-loi { pointer-events: auto; }
+.sp-khuon { position: relative; }
+.sp-khuon .sp-deebe { right: -4%; bottom: -5%; width: 30%; }
+.sp-khuon .sp-deebe-bay { width: 36%; }
+.sp-dung-dau { display: flex; align-items: center; justify-content: center; gap: 20px; }
+.sp-dung-dau .sp-deebe { position: static; flex: none; width: 104px; }
+.sp-dung-dau .sp-deebe-bay { width: 136px; }
 
 /* Khó khăn */
 .sp-cuon { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(32px, 7vw, 104px); }
@@ -69,9 +86,20 @@
 .sp-gtd-ah li img { flex: none; width: 52px; height: 52px; object-fit: contain; }
 
 /* Thành phần: bong bóng dưỡng chất tự trôi bồng bềnh, không phụ thuộc cuộn trang */
-.sp-tp { background: var(--n) center / cover no-repeat; }
-.sp-nura-zen .sp-tp { background-color: #fff; box-shadow: inset 0 0 0 100vmax rgba(240, 250, 249, .62); }
-.sp-nura-fix .sp-tp { box-shadow: inset 0 0 0 100vmax rgba(255, 249, 241, .5); }
+.sp-tp { background: radial-gradient(circle at 70% 48%, #fff, transparent 46%), linear-gradient(180deg, #fff, var(--n) 30%, var(--n)); }
+/* Biểu tượng của sản phẩm: một hình phẳng, rất nhạt, đứng yên sau hộp */
+.sp-bt { position: absolute; left: 50%; top: 50%; width: 100%; translate: -50% -50%; opacity: .1; }
+.sp-bt img { width: 100%; }
+/* Hộp xoay (video 8 giây), to nhỏ theo cùng nhịp: lớn nhất lúc hộp quay chính diện */
+.sp-hop { position: relative; }
+.sp-hop::before { content: ""; position: absolute; left: 4%; right: 4%; bottom: -5%; height: 11%; border-radius: 50%; background: radial-gradient(closest-side, rgba(24, 39, 73, .3), transparent); }
+.sp-hop img, .sp-hop video { position: relative; display: block; width: 100%; height: auto; }
+.sp-hop video { position: absolute; inset: 0; visibility: hidden; }
+.sp-hop.chay video { visibility: visible; }
+.sp-hop.chay img { visibility: hidden; }
+.sp-hop { transform: scale(.95); }
+.sp-hop.chay { animation: sp-tonho 4s ease-in-out infinite; }
+@keyframes sp-tonho { 0%, 100% { transform: scale(.95); } 50% { transform: scale(1.05); } }
 .sp-gel .gel-l-theanine span b { font-size: 12cqw; }
 .sp-tp-ghim { display: grid; align-items: center; padding-block: var(--section); overflow: clip; }
 .sp-tp .wrap { display: grid; grid-template-columns: 1fr 1.32fr; align-items: center; gap: clamp(24px, 4vw, 56px); }
@@ -79,7 +107,7 @@
 .sp-tp-qua .sp-h2 { font-size: clamp(1.7rem, 2.4vw, 2.125rem); }
 .sp-tp-qua .sp-tp-chu > p { font-size: 1.0625rem; line-height: 1.5; }
 .sp-canh { position: relative; width: 100%; max-width: 680px; aspect-ratio: 1.1; margin-inline: auto; }
-.sp-tp-hop { position: absolute; z-index: 1; left: 50%; top: 50%; width: 48%; translate: -50% -50%; filter: drop-shadow(0 26px 24px rgba(24, 39, 73, .2)); }
+.sp-tp-hop { position: absolute; z-index: 1; left: 50%; top: 50%; width: 58%; translate: -50% -50%; }
 .sp-gel li { position: absolute; left: var(--x); top: var(--y); width: var(--w); margin: calc(var(--w) / -2) 0 0 calc(var(--w) / -2); container-type: inline-size; }
 .sp-gel li, .sp-tp-hop, .sp-ly { animation: sp-troi var(--s, 6s) ease-in-out var(--tre, 0s) infinite; }
 .sp-gel li:nth-child(2) { --s: 7.2s; --tre: -2.4s; }
@@ -95,14 +123,14 @@
 .sp-gel li { --w: 30%; }
 .gel-vitamin-d3, .gel-vitamin-b6 { --x: 14%; --y: 21%; }
 .gel-l-theanine, .gel-magie { --x: 87%; --y: 25%; }
-.sp-gel .gel-gao-nay-mam { --w: 37%; --x: 17%; --y: 75%; z-index: 2; }
+.sp-gel .gel-gao-nay-mam { --w: 34%; --x: 11%; --y: 82%; z-index: 2; }
 .gel-kem { --x: 87%; --y: 77%; z-index: 2; }
 /* Botani9: ly nước ở giữa, nguyên liệu xếp vòng cung */
 .sp-tp-qua .sp-canh { max-width: 760px; aspect-ratio: 1; }
 .sp-ly { position: absolute; left: 50%; top: 50%; display: flex; align-items: flex-end; width: 52%; translate: -50% -50%; }
 .sp-ly > * { flex: none; }
-.sp-ly .sp-hop { width: 74%; filter: drop-shadow(0 20px 18px rgba(24, 39, 73, .18)); }
-.sp-ly > img { position: relative; width: 40%; margin-left: -14%; }
+.sp-ly .sp-hop { width: 80%; }
+.sp-ly > img { position: relative; width: 38%; margin-left: -16%; }
 .sp-vong li { position: absolute; left: 50%; top: 50%; width: 17%; margin: -10% 0 0 -8.5%; text-align: center; font-size: .9375rem; font-weight: 600; line-height: 1.2; transform: rotate(calc(var(--a) - 90deg)) translateX(245%) rotate(calc(90deg - var(--a))); }
 .sp-vong img { animation: sp-troi 5.5s ease-in-out calc(var(--i) * -.85s) infinite; --d: 6px; width: 100%; height: 88px; object-fit: contain; margin-bottom: 6px; }
 .sp-vong small { display: block; font-size: .8125rem; }
@@ -206,6 +234,9 @@
   .sp-cach li:nth-child(3) { border-left: 0; }
   .sp-cach i, .sp-cach img { width: 72px; height: 72px; }
   .sp-cach i { font-size: 1.625rem; }
+  .sp-dung-dau { gap: 12px; }
+  .sp-dung-dau .sp-deebe { width: 76px; }
+  .sp-dung-dau .sp-deebe-bay { width: 96px; }
   .sp-cach b { white-space: normal; }
   .sp-ghi { grid-template-columns: minmax(0, 1fr); gap: 14px; }
 }

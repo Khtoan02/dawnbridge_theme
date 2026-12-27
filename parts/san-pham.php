@@ -7,7 +7,13 @@ $name = db_product_list()[$slug][0];
 $img = fn($f, $alt = '', $cls = '', $eager = false) => db_sp_img("$slug/$f", $alt, $cls, $eager); // đường dẫn đã lọc trong hàm
 [$c, $p, $n, $l] = $sp['mau'];
 $b = fn($s) => wp_kses($s, ['b' => [], 'br' => [], 'small' => []]);
-$hop = db_sp_url("$slug/xoay/10.webp"); // dáng A05
+// Linh vật Deebe: [dáng trong cảnh đầu trang, ở ảnh lợi ích, ở hướng dẫn]
+$dang = ['nura-fix' => ['dung', 'bay', 'ngoi'], 'nura-zen' => ['ngoi', 'dung', 'bay'], 'botani-9' => ['bay', 'ngoi', 'dung']][$slug];
+$co = ['bay' => [560, 539], 'dung' => [460, 656], 'ngoi' => [420, 586]];
+$deebe = fn($i, $alt = '') => sprintf('<span class="sp-deebe sp-deebe-%s"><img src="%s" alt="%s" width="%d" height="%d"%s></span>', $dang[$i], esc_url(db_asset("img/deebe-{$dang[$i]}.webp")), esc_attr($alt), $co[$dang[$i]][0], $co[$dang[$i]][1], $i ? ' loading="lazy"' : '');
+// Hộp tự xoay: ảnh tĩnh là khung đầu của video. Safari dùng HEVC, trình duyệt khác dùng WebM, đều có nền trong suốt.
+$hop = sprintf('<div class="sp-hop"><img src="%s" alt="Hộp %s" width="760" height="912" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width="760" height="912" data-webm="%s" data-hevc="%s"></video></div>',
+    esc_url(db_sp_url("$slug/hop-xoay.webp")), esc_attr($name), esc_url(db_sp_url("$slug/hop-xoay.webm")), esc_url(db_sp_url("$slug/hop-xoay.mov")));
 get_header(); ?>
 <div class="sp sp-<?php echo esc_attr($slug); ?>" style="--c:<?php echo esc_attr($c); ?>;--p:<?php echo esc_attr($p); ?>;--n:<?php echo esc_attr($n); ?>;--l:<?php echo esc_attr($l); ?>">
 
@@ -16,6 +22,7 @@ get_header(); ?>
     <img src="<?php echo esc_url(db_sp_url("$slug/canh-nen-rong.webp")); ?>" alt="" width="2880" height="1200" fetchpriority="high">
     <div class="sp-ht"><img src="<?php echo esc_url(db_sp_url("$slug/canh-ht.webp")); ?>" alt="" width="1300" height="1300"></div>
     <img src="<?php echo esc_url(db_sp_url("$slug/canh-hop.webp")); ?>" alt="Hộp <?php echo esc_attr($name); ?>" width="2880" height="1200" fetchpriority="high">
+    <?php echo $deebe(0, 'Linh vật Deebe của DawnBridge'); ?>
   </div></div>
   <div class="wrap">
     <div class="sp-loi">
@@ -53,24 +60,25 @@ get_header(); ?>
 
 <section class="sp-li section">
   <div class="wrap">
-    <div class="sp-li-anh"><div class="sp-khuon"><?php echo $img('anh-bia.webp'); ?></div></div>
+    <div class="sp-li-anh"><div class="sp-khuon"><?php echo $img('anh-bia.webp'), $deebe(1); ?></div></div>
     <div><h2 class="sp-h2"><?php echo $b($sp['li_tieu_de']); ?></h2><?php if ($sp['li_mo']) printf('<p class="lead">%s</p>', esc_html($sp['li_mo'])); ?>
       <ul class="sp-li-ds"><?php foreach ($sp['li'] as [$t, $f, $d]) printf('<li class="hien">%s<div><h3>%s</h3><p>%s</p></div></li>', $img("loi-ich_$f.svg"), esc_html($t), esc_html($d)); ?></ul></div>
   </div>
 </section>
 
-<section class="sp-tp<?php echo isset($sp['qua']) ? ' sp-tp-qua' : ''; ?>" style="background-image:url(<?php echo esc_url(db_sp_url("$slug/canh-nen.webp")); ?>)">
+<section class="sp-tp<?php echo isset($sp['qua']) ? ' sp-tp-qua' : ''; ?>">
   <div class="sp-tp-ghim">
     <div class="wrap">
       <div class="sp-tp-chu"><h2 class="sp-h2"><?php echo $b($sp['tp_tieu_de']); ?></h2><p><?php echo str_replace('L-Theanine', '<span class="sp-lien">L-Theanine</span>', esc_html($sp['tp'])); ?></p>
         <div class="sp-bang"><h3>Thông tin dinh dưỡng</h3><p>Khẩu phần: <?php echo esc_html($sp['goi']); ?> <span>|</span> Số khẩu phần mỗi hộp: 30</p>
       <table><thead><tr><td></td><th scope="col">Trong 100g</th><th scope="col">Mỗi khẩu phần (<?php echo esc_html($sp['goi']); ?>)</th></tr></thead><tbody><?php foreach ($sp['bang'] as [$t, $x, $y]) printf('<tr><th scope="row">%s</th><td>%s</td><td>%s</td></tr>', esc_html($t), $b($x), $b($y)); ?></tbody></table></div></div>
       <div class="sp-canh">
+      <div class="sp-bt"><img src="<?php echo esc_url(db_sp_url($slug . '/bieu-tuong.' . ($slug === 'nura-fix' ? 'svg' : 'webp'))); ?>" alt="" width="900" height="900" loading="lazy"></div>
       <?php if (isset($sp['qua'])) : ?>
-        <div class="sp-ly"><div class="sp-hop"><img src="<?php echo esc_url($hop); ?>" alt="Hộp <?php echo esc_attr($name); ?>" width="760" height="912" loading="lazy"></div><?php echo $img('ly-nuoc-va-bot.webp', "Ly nước pha $name"); ?></div>
+        <div class="sp-ly"><?php echo $hop; ?><?php echo $img('ly-nuoc-va-bot.webp', "Ly nước pha $name"); ?></div>
         <ul class="sp-vong"><?php $i = 0; $so = count($sp['qua']); foreach ($sp['qua'] as $f => $t) printf('<li style="--a:%.2fdeg;--i:%d">%s<span>%s</span></li>', 360 / $so * $i, $i++, $img("$f.webp"), $b($t)); ?></ul>
       <?php else : ?>
-        <div class="sp-tp-hop sp-hop"><img src="<?php echo esc_url($hop); ?>" alt="Hộp <?php echo esc_attr($name); ?>" width="760" height="912" loading="lazy"></div>
+        <div class="sp-tp-hop"><?php echo $hop; ?></div>
         <ul class="sp-gel"><?php foreach ($sp['bong'] as [$f, $t, $phu]) printf('<li class="gel-%s">%s<span><b>%s</b>%s</span></li>', esc_attr($f), $img("bong_{$f}_khong-chu.webp"), $b($t), $phu ? '<small>' . $b($phu) . '</small>' : ''); ?></ul>
       <?php endif; ?>
       </div>
@@ -87,7 +95,7 @@ get_header(); ?>
 
 <section class="sp-dung section">
   <div class="wrap">
-    <h2 class="sp-h2 center">Hướng dẫn sử dụng</h2>
+    <div class="sp-dung-dau"><?php echo $deebe(2); ?><h2 class="sp-h2">Hướng dẫn sử dụng</h2></div>
     <ul class="sp-cach hien"><li><i>1–2</i><span>Dùng <b>1–2 gói/ngày</b></span></li><li><?php echo $img('cach-dung_sau-bua-an-30-phut.svg'); ?><span>Nên dùng <b>sau bữa ăn khoảng 30 phút</b></span></li><li><?php echo $img('cach-dung_pha-voi-nuoc.svg'); ?><span><?php echo $b($sp['pha']); ?></span></li><li><i>3–6</i><span>Nên dùng liên tục <b>từ 3 đến 6 tháng</b></span></li></ul>
     <div class="sp-ghi"><p><b>Bảo quản:</b> nơi khô ráo, thoáng mát, tránh độ ẩm và ánh nắng trực tiếp.</p><p><b>Lưu ý:</b> Sản phẩm không phải là thuốc, không có tác dụng thay thế thuốc chữa bệnh.</p></div>
   </div>
