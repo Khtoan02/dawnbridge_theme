@@ -4,6 +4,7 @@ defined('ABSPATH') || exit;
 
 require __DIR__ . '/inc/noi-dung.php';
 require __DIR__ . '/inc/duong-dan.php';
+require __DIR__ . '/inc/san-pham.php';
 require __DIR__ . '/inc/tuy-bien.php';
 require __DIR__ . '/inc/lien-he.php';
 require __DIR__ . '/inc/bai-viet.php';

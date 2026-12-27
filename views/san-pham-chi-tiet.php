@@ -1,6 +1,7 @@
 <?php
 defined('ABSPATH') || exit;
 $slug = basename(get_query_var('db_view'));
+if (db_sp($slug)) { get_template_part('parts/san-pham', null, ['slug' => $slug]); return; } // CareMIL chưa có nội dung: giữ trang chờ bên dưới
 [$name, $color] = db_product_list()[$slug];
 get_header(); ?>
 <nav class="wrap crumbs" aria-label="Đường dẫn"><a href="<?php echo esc_url(db_url()); ?>">Trang chủ</a><span>/</span><a href="<?php echo esc_url(db_url('san-pham')); ?>">Sản phẩm</a><span>/</span><?php echo esc_html($name); ?></nav>

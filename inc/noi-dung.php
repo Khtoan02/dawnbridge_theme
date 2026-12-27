@@ -57,7 +57,7 @@ function db_products(string $skip = '', bool $big = false): void {
         $site = db_product_site($slug);
         printf('<a class="prod" style="--c:%s" href="%s"><span class="pic">', esc_attr($color), esc_url($site ?: db_url($slug)));
         db_img("sp-$slug.webp", $name);
-        printf('</span><h3>%s</h3><span class="soon">%s</span></a>', esc_html($name), $site ? 'Xem website' : 'Sắp ra mắt');
+        printf('</span><h3>%s</h3><span class="soon">%s</span></a>', esc_html($name), $site ? 'Xem website' : (db_sp($slug) ? 'Tìm hiểu thêm' : 'Sắp ra mắt'));
     }
     echo '</div>';
 }

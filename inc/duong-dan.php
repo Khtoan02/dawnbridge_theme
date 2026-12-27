@@ -17,6 +17,10 @@ function db_routes(): array {
     ];
     foreach (db_product_list() as $slug => [$name]) {
         $r[$slug] = ['san-pham-chi-tiet', $name, "$name: Website Online sẽ ra mắt sắp tới."];
+        if ($sp = db_sp($slug)) {
+            $r[$slug][1] = $name . ' | ' . wp_strip_all_tags(str_replace('<br>', ', ', $sp['slogan']));
+            $r[$slug][2] = implode('. ', $sp['y']) . '.';
+        }
     }
     return $r;
 }
