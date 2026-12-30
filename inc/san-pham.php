@@ -1,6 +1,6 @@
 <?php
 /**
- * Nội dung trang sản phẩm, lấy nguyên văn từ tờ rơi đã chốt (Nura-Fix 18, Nura-Zen 68, Botani9 22).
+ * Nội dung trang sản phẩm, lấy nguyên văn từ tờ rơi đã chốt ngày 30/12/2026 (Nura-Fix 23, Nura-Zen 73, Botani9 48).
  * Không tự thêm công dụng hay số liệu. Tờ rơi đổi chữ thì sửa ở đây.
  */
 defined('ABSPATH') || exit;
@@ -36,9 +36,12 @@ function db_sp(string $slug): array {
             'bang' => [['Năng lượng', '343 kcal<br>1441 kJ', '10 kcal<br>43 kJ'], ['Chất béo', '1,2 g', '0,04 g'], ['Carbohydrate', '58,4 g', '1,8 g'], ['Đường tổng số', '4,1 g', '0,1 g'], ['Chất đạm', '24,7 g', '0,7 g'], ['Natri', '12,2 mg', '0,4 mg'], ['Vitamin D3', '33.333 IU', '1.000 IU']],
             'pha' => 'Hòa tan 1 gói với <b>50ml nước ấm 50–60°C</b>, dùng ngay sau khi pha',
             'tai_lieu' => [
-                '<b>University of Cambridge, 2020.</b> Learning difficulties due to poor connectivity, not specific brain regions. sciencedaily.com/releases/2020/02/200227114457.htm [Accessed 21 January 2022].',
-                '<b>Maximo, J., Cadena, E. and Kana, R., 2014.</b> The Implications of Brain Connectivity in the Neuropsychology of Autism. Neuropsychology Review, 24(1), pp.16-31.',
-                '<b>Smith, J., 2021.</b> Mindset Minds: What is a Neurotransmitter? mindsethealth.com/matter/what-are-neurotransmitters [Accessed 12 January 2022].',
+                'Lyon et al. (2011). The effects of L-theanine (Suntheanine®) on objective sleep quality in boys with attention deficit hyperactivity disorder (ADHD): A randomized, double-blind, placebo-controlled clinical trial. <i>Alternative Medicine Review, 16</i> (4), 348–354.',
+                'Gan et al. (2019). The effect of vitamin D supplementation on attention-deficit/hyperactivity disorder: A systematic review and meta-analysis of randomized controlled trials. <i>Journal of Child and Adolescent Psychopharmacology, 29</i> (9), 670–687.',
+                'Williams et al. (2020). The effects of green tea amino acid L-theanine consumption on the ability to manage stress and anxiety levels: A systematic review. <i>Plant Foods for Human Nutrition, 75</i> (1), 12–23.',
+                'Beaulieu et al. (2023). Health-promoting germinated rice and value-added foods: A comprehensive and systematic review of germination effects on brown rice. <i>Critical Reviews in Food Science and Nutrition, 63</i> (33), 11570–11603.',
+                'Zhang et al. (2023). Effects of vitamin D supplementation on children with autism spectrum disorder: A systematic review and meta-analysis. <i>Clinical Psychopharmacology and Neuroscience, 21</i> (2), 240–251.',
+                'Bulman et al. (2025). The effects of L-theanine consumption on sleep outcomes: A systematic review and meta-analysis. <i>Sleep Medicine Reviews, 81</i>, 102076.',
             ],
         ],
         'nura-zen' => [
@@ -66,40 +69,52 @@ function db_sp(string $slug): array {
             'bang' => [['Năng lượng', '338 kcal<br>1420 kJ', '10 kcal<br>43 kJ'], ['Chất béo', '2,0 g', '0,1 g'], ['Carbohydrate', '62,7 g', '1,9 g'], ['Đường tổng số', '5,8 g', '0,2 g'], ['Chất đạm', '17,3 g', '0,5 g'], ['Natri', '4,7 mg', '0,1 mg'], ['Magie', '1666,7 mg', '50 mg'], ['Kẽm', '166,7 mg', '5 mg'], ['Vitamin B6', '333,3 mg', '10 mg']],
             'pha' => 'Hòa tan 1 gói với <b>50ml nước ấm 50–60°C</b>, dùng ngay sau khi pha',
             'tai_lieu' => [
-                '<b>Westgreen, S., n.d.</b> Sleep for Special Needs Children. Home Educator. [Accessed 11 January 2022].',
-                '<b>Byun, J. et al., 2018.</b> Safety and Efficacy of Gamma-Aminobutyric Acid from Fermented Rice Germ in Patients with Insomnia Symptoms. J Clin Neurol, 14(3), p.291.',
-                '<b>Huss, M. et al., 2010.</b> Supplementation of polyunsaturated fatty acids, magnesium and zinc in children. Lipids Health Dis, 9(1), p.105.',
-                '<b>Rajizadeh, A. et al., 2017.</b> Effect of magnesium supplementation on depression status. Nutrition, 35, pp.56-60.',
-                '<b>Khan, F. et al., 2021.</b> Vitamin B6 and Magnesium on Neurobehavioral Status of Autism Spectrum Disorder. Bangladesh J Med, 32(1), pp.12-18.',
-                '<b>Xia, R., 2011.</b> Effectiveness of Nutritional Supplements for Reducing Symptoms in Autism-Spectrum Disorder. J Altern Complement Med, 17(3), pp.271-274.',
+                'Byun et al. (2018). Safety and efficacy of gamma-aminobutyric acid from fermented rice germ in patients with insomnia symptoms. <i>Journal of Clinical Neurology, 14</i> (3), 291–295.',
+                'Effatpanah et al. (2019). Magnesium status and attention deficit hyperactivity disorder (ADHD): A meta-analysis. <i>Psychiatry Research, 274</i>, 228–234.',
+                'Hepsomali et al. (2020). Effects of oral gamma-aminobutyric acid (GABA) administration on stress and sleep in humans: A systematic review. <i>Frontiers in Neuroscience, 14</i>, 923.',
+                'Khan et al. (2021). Vitamin B6 and magnesium on neurobehavioral status of autism spectrum disorder. <i>Bangladesh Journal of Medicine, 32</i> (1), 12–18.',
+                'Talebi et al. (2022). The effect of zinc supplementation in children with attention deficit hyperactivity disorder: A systematic review and dose-response meta-analysis of randomized clinical trials. <i>Critical Reviews in Food Science and Nutrition, 62</i> (32), 9093–9102.',
+                'Lopresti et al. (2026). Magnesium supplementation for sleep in adults: A systematic review of randomized controlled trials. <i>Journal of Dietary Supplements, 23</i> (5), 553–581.',
             ],
         ],
         'botani-9' => [
             'mau' => ['#a0c452', '#86b034', '#f1f8e0', '#d9e8b8'], 'logo' => 'logo-botani9', 'ht' => [75.18, 38.31, 46.54], // vị trí hoạ tiết 3D trong cảnh: tâm x, tâm y, bề rộng (%)
-            'slogan' => 'Con <b>ĐỀ KHÁNG</b> khỏe<br><b>PHÁT TRIỂN</b> vững vàng',
-            'y' => ['Bổ sung chất chống oxy hóa từ 9 chiết xuất thực vật và trái cây', 'Giúp bảo vệ tế bào, hỗ trợ tăng cường đề kháng, miễn dịch', 'Góp phần nâng cao nền tảng sức khỏe toàn diện cho trẻ'],
+            'slogan' => '<b>BẢO VỆ</b> từ tế bào<br><b>VỮNG VÀNG</b> cho trí não',
+            'y' => ['Bổ sung chất chống oxy hóa từ 9 chiết xuất thực vật và 4 loại trái cây tự nhiên', 'Hỗ trợ giảm gốc tự do, bảo vệ tế bào trước căng thẳng oxy hóa', 'Góp phần làm dịu tình trạng viêm và bảo vệ tế bào thần kinh'],
             'goi' => '5g',
-            'van_de' => ['<b>Stress oxy hóa và gốc tự do</b> ảnh hưởng ra sao với trẻ có nhu cầu đặc biệt?', ''],
-            'goc_tu_do' => true,
+            'van_de' => ['Vì sao con cần được <b>“bảo vệ từ bên trong”</b>?', ''],
+            'goc_tu_do' => ['Căng thẳng oxy hóa và Gốc tự do là gì?', [
+                'Gốc tự do là các phân tử kém ổn định sinh ra tự nhiên trong cơ thể, và tăng mạnh khi trẻ chịu căng thẳng hoặc viêm nhiễm kéo dài.',
+                'Khi cơ thể thiếu chất chống oxy hóa để trung hòa chúng, căng thẳng oxy hóa sẽ xảy ra, giống như lớp hàng rào bảo vệ tế bào bị bào mòn mỗi ngày.',
+            ]],
+            'anh_huong' => ['Ảnh hưởng thường gặp ở một số trẻ có nhu cầu đặc biệt', [
+                ['Tổn thương tế bào và tình trạng viêm âm ỉ', 'ton-thuong-te-bao.svg', 'Gốc tự do tích tụ tạo áp lực lên tế bào và khiến tình trạng viêm khó dịu lại.'],
+                ['Sức đề kháng dễ suy giảm', 'suy-giam-mien-dich.svg', 'Cơ thể nhanh mệt mỏi, dễ nhạy cảm khi thời tiết hoặc nhịp sinh hoạt thay đổi.'],
+                ['Ảnh hưởng tiêu hóa, cảm xúc và hành vi', 'roi-loan-tieu-hoa-cam-xuc.svg', 'Nền tảng sức khỏe kém ổn định khiến con dễ khó chịu và khó hợp tác hơn.'],
+            ]],
+            'chung_nhan' => ['botani-9/kgs-haccp.webp' => 'Chứng nhận HACCP của KGS', 'botani-9/kgs-gmp.webp' => 'Chứng nhận GMP của KGS', 'mesti.webp' => 'Chứng nhận MeSTI', 'malaysia.webp' => 'Made in Malaysia'],
             'tp_tieu_de' => 'Sản phẩm giàu chất chống oxy hóa từ chiết xuất thực vật và trái cây tự nhiên',
             'tp' => 'Hỗn hợp trái cây (Mâm xôi đen, Phúc bồn tử, Việt quất, Quả cơm cháy), Isomaltitol, Gừng, Chiết xuất bông cải xanh, Chiết xuất hạt nho, Chiết xuất bạch quả (Ginkgo Biloba), Chiết xuất rau má (Centella asiatica), Chiết xuất nghệ (Curcumin), Chiết xuất hương thảo, Chiết xuất quả sơ ri (Acerola), Lycopene.',
             'qua' => ['mam-xoi-den' => 'Mâm xôi đen', 'phuc-bon-tu' => 'Phúc bồn tử', 'viet-quat' => 'Việt quất', 'qua-com-chay' => 'Quả cơm cháy', 'gung' => 'Gừng', 'bong-cai-xanh' => 'Bông cải xanh', 'hat-nho' => 'Hạt nho', 'bach-qua' => 'Bạch quả', 'rau-ma' => 'Rau má', 'nghe' => 'Nghệ', 'huong-thao' => 'Hương thảo', 'qua-so-ri' => 'Quả sơ ri', 'lycopene-ca-chua' => 'Lycopene <small>(từ cà chua)</small>'],
-            'li_tieu_de' => 'Vai trò của <b>chất chống oxy hóa</b>', 'li_mo' => '',
+            'li_tieu_de' => 'Vai trò của<br><b>chất chống oxy hóa</b>',
+            'li_mo' => 'Chất chống oxy hóa đóng vai trò như “lá chắn sinh học”, góp phần hạn chế căng thẳng oxy hóa và duy trì sức khỏe.',
             'li' => [
-                ['Trung hòa gốc tự do', 'trung-hoa-goc-tu-do', 'Cung cấp chất chống oxy hóa từ thực vật giúp giảm áp lực oxy hóa cho tế bào.'],
-                ['Hỗ trợ phục hồi tế bào', 'phuc-hoi-te-bao', 'Bổ sung dưỡng chất thiết yếu giúp duy trì sức khỏe và độ bền vững của mô.'],
-                ['Làm dịu phản ứng viêm', 'lam-diu-phan-ung-viem', 'Góp phần bảo vệ tế bào trước các tác nhân gây viêm nhiễm kéo dài trong cơ thể.'],
-                ['Tăng cường hệ miễn dịch', 'tang-cuong-mien-dich', 'Củng cố hàng rào bảo vệ tự nhiên, giúp nâng cao sức đề kháng toàn diện cho trẻ.'],
-                ['Nền tảng phát triển bền vững', 'nen-tang-phat-trien', 'Đồng hành chăm sóc hệ tiêu hóa, hỗ trợ cân bằng cảm xúc và hành vi tích cực.'],
+                ['Trung hòa gốc tự do', 'trung-hoa-goc-tu-do', 'Trung hòa các gốc tự do dư thừa, giúp chặn lại tác động gây hại trước khi chúng kịp làm tổn thương tế bào.'],
+                ['Bảo vệ cấu trúc tế bào', 'bao-ve-cau-truc-te-bao', 'Hạn chế quá trình oxy hóa màng tế bào, đồng thời góp phần giữ gìn DNA và protein trước nguy cơ hư hại, biến dạng.'],
+                ['Làm dịu tình trạng viêm', 'lam-diu-tinh-trang-viem', 'Hỗ trợ điều hòa các tín hiệu kích hoạt phản ứng viêm, giúp giảm áp lực và tổn thương mô do tình trạng viêm kéo dài.'],
+                ['Bảo vệ tế bào thần kinh', 'bao-ve-te-bao-than-kinh', 'Góp phần giảm áp lực oxy hóa và làm dịu viêm trong hệ thần kinh, hỗ trợ nuôi dưỡng nền tảng sức khỏe trí não lâu dài.'],
+                ['Tăng cường hệ miễn dịch', 'tang-cuong-mien-dich', 'Bảo vệ các tế bào miễn dịch khỏi bị tổn thương bởi gốc tự do sinh ra trong quá trình cơ thể phản ứng với tác nhân bên ngoài.'],
             ],
             'khong' => ['chat-bao-quan' => 'Không chất bảo quản', 'chat-tao-mau' => 'Không chất tạo màu', 'huong-lieu' => 'Không hương liệu', 'them-duong' => 'Không thêm đường', 'gluten' => 'Không gluten', 'casein' => 'Không casein', 'lactose' => 'Không lactose', 'dau-nanh' => 'Không đậu nành', 'chua-sua' => 'Không chứa sữa'],
             'bang' => [['Năng lượng', '379 kcal<br>1590 kJ', '19 kcal<br>80 kJ'], ['Chất béo', '0 g', '0 g'], ['Carbohydrate', '94 g', '4,7 g'], ['Đường tổng số', '6,1 g', '0,3 g'], ['Chất đạm', '0,8 g', '0,04 g'], ['Natri', '8,26 mg', '0,41 mg']],
             'pha' => 'Hòa tan 1 gói với <b>50ml nước</b> dùng ngay sau khi pha',
             'tai_lieu' => [
-                'Antioxidant shows promise as treatment for certain features of autism, study finds. <b>Stanford Medicine.</b>',
-                '<b>Brown A.S., Meyer U.</b> Maternal immune activation and neuropsychiatric illness: A translational research perspective. Am. J. Psychiatry.',
-                'Phytochemical Profiles and Biological Studies of Selected Botanical Dietary Supplements Used in the United States.',
-                'Cardiovascular Activity of Ginkgo biloba-An Insight from Healthy Subjects. <b>Silva H, Martins FG.</b>',
+                'Bjørklund et al. (2020). Oxidative stress in autism spectrum disorder. <i>Molecular Neurobiology, 57</i>, 2314–2332.',
+                'Liu et al. (2022). Oxidative stress in autism spectrum disorder—Current progress of mechanisms and biomarkers. <i>Frontiers in Psychiatry, 13</i>, 813304.',
+                'Membrino et al. (2023). The role of oxidative stress in autism spectrum disorder: A narrative literature review. <i>Oxygen, 3</i> (1), 34–44.',
+                'Davinelli et al. (2025). Oxidative stress response and NRF2 signaling pathway in autism spectrum disorder. <i>Redox Biology, 83</i>, 103661.',
+                'Kuźniar-Pałka (2025). The role of oxidative stress in autism spectrum disorder pathophysiology, diagnosis and treatment. <i>Biomedicines, 13</i> (2), 388.',
+                'Scenna et al. (2026). Mitochondrial dysfunction and oxidative stress in autism spectrum disorder: Pharmacological insights into natural antioxidants. <i>Frontiers in Pharmacology, 17</i>, 1783888.',
             ],
         ],
     ];

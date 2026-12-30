@@ -6,7 +6,7 @@ $sp = db_sp($slug);
 $name = db_product_list()[$slug][0];
 $img = fn($f, $alt = '', $cls = '', $eager = false) => db_sp_img("$slug/$f", $alt, $cls, $eager); // đường dẫn đã lọc trong hàm
 [$c, $p, $n, $l] = $sp['mau'];
-$b = fn($s) => wp_kses($s, ['b' => [], 'br' => [], 'small' => []]);
+$b = fn($s) => wp_kses($s, ['b' => [], 'br' => [], 'small' => [], 'i' => []]);
 // Linh vật Deebe: [dáng trong cảnh đầu trang, ở ảnh lợi ích, ở hướng dẫn]
 $dang = ['nura-fix' => ['dung', 'bay', 'ngoi'], 'nura-zen' => ['ngoi', 'dung', 'bay'], 'botani-9' => ['bay', 'ngoi', 'dung']][$slug];
 $co = ['bay' => [560, 539], 'dung' => [460, 656], 'ngoi' => [420, 586]];
@@ -36,14 +36,15 @@ get_header(); ?>
 
 <section class="sp-kho section">
   <div class="wrap">
-    <?php if (!empty($sp['goc_tu_do'])) : ?>
+    <?php if (!empty($sp['goc_tu_do'])) : [$t, $doan] = $sp['goc_tu_do']; ?>
     <h2 class="sp-h2 center"><?php echo $b($sp['van_de'][0]); ?></h2>
     <div class="sp-gtd">
-      <div class="sp-gtd-la hien"><?php echo $img('goc-tu-do.svg'); ?><div><h3>Gốc tự do là gì?</h3><p>Là các phân tử kém ổn định, sinh ra tự nhiên trong quá trình trao đổi chất và tăng cao khi cơ thể chịu căng thẳng, viêm nhiễm.</p></div></div>
-      <figure class="hien"><?php echo $img('so-do_goc-tu-do-va-chat-chong-oxy-hoa.webp', 'Sơ đồ: gốc tự do tấn công làm tế bào khỏe mạnh thành tế bào tổn thương; chất chống oxy hóa trung hòa và bảo vệ tế bào'); ?></figure>
-      <div class="sp-gtd-ah hien"><p><b>Ảnh hưởng:</b> Nhiều trẻ có xu hướng <strong>tích tụ gốc tự do cao hơn</strong>, dễ dẫn đến tình trạng stress oxy hóa (mất cân bằng giữa gốc tự do và chất chống oxy hóa), có thể ảnh hưởng đến:</p>
-        <ul><li><?php echo $img('ton-thuong-te-bao.svg'); ?>Tổn thương tế bào và gây viêm kéo dài</li><li><?php echo $img('suy-giam-mien-dich.svg'); ?>Suy giảm đề kháng và hệ miễn dịch</li><li><?php echo $img('roi-loan-tieu-hoa-cam-xuc.svg'); ?>Rối loạn tiêu hóa, cảm xúc và hành vi</li></ul></div>
+      <div class="sp-gtd-la hien"><?php echo $img('goc-tu-do.svg'); ?><h3><?php echo esc_html($t); ?></h3><div><?php foreach ($doan as $d) printf('<p>%s</p>', esc_html($d)); ?></div></div>
+      <figure class="hien"><?php echo $img('so-do_goc-tu-do-va-chat-chong-oxy-hoa.webp', 'Cơ chế tác động: gốc tự do tấn công tế bào khỏe mạnh, gây stress oxy hóa; chất chống oxy hóa bù đắp electron, dập tắt gốc tự do, trung hòa và phục hồi tế bào'); ?></figure>
     </div>
+    <?php [$t, $ds] = $sp['anh_huong']; ?>
+    <h3 class="sp-ah-dau"><?php echo esc_html($t); ?></h3>
+    <ul class="sp-ah hien"><?php foreach ($ds as [$t, $f, $d]) printf('<li>%s<h4>%s</h4><p>%s</p></li>', $img($f), esc_html($t), esc_html($d)); ?></ul>
     <?php elseif (is_array($sp['kho_khan'][0][2])) : ?>
     <h2 class="sp-h2"><?php echo $b($sp['van_de'][0]); ?></h2>
     <div class="sp-doi"><?php foreach ($sp['kho_khan'] as [$t, $f, $ds]) : ?>
@@ -105,7 +106,7 @@ get_header(); ?>
   <picture><source media="(max-width: 900px)" srcset="<?php echo esc_url(db_asset('sp/hai-be.webp')); ?>"><img src="<?php echo esc_url(db_asset('sp/hai-be-ngang.webp')); ?>" alt="Hai bé cười tươi bên cửa sổ xe, tay cầm chong chóng" width="2400" height="860" loading="lazy"></picture>
   <div class="wrap"><div class="sp-hieu-chu"><blockquote>“Dawn Bridge là một nền tảng <b>hỗ trợ và chăm sóc sức khỏe</b> dành riêng cho <b>trẻ có nhu cầu đặc biệt</b>”</blockquote>
     <p>Nhà sản xuất: <b>DAWN BRIDGE SDN BHD</b></p>
-    <div class="sp-cn"><?php echo db_sp_img('gmp.webp', 'Chứng nhận GMP'), db_sp_img('mesti.webp', 'Chứng nhận MeSTI'), db_sp_img('malaysia.webp', 'Made in Malaysia'); ?></div></div></div>
+    <div class="sp-cn"><?php foreach ($sp['chung_nhan'] ?? ['gmp.webp' => 'Chứng nhận GMP', 'mesti.webp' => 'Chứng nhận MeSTI', 'malaysia.webp' => 'Made in Malaysia'] as $f => $t) echo db_sp_img($f, $t); ?></div></div></div>
 </section>
 
 <section class="sp-tl section"><div class="wrap"><h2 class="sp-h2">Tài liệu tham khảo</h2><ol><?php foreach ($sp['tai_lieu'] as $t) echo '<li>' . $b($t) . '</li>'; ?></ol></div></section>
