@@ -25,10 +25,13 @@ add_action('after_setup_theme', function () {
 
 add_action('wp_enqueue_scripts', function () {
     foreach (['fonts', 'main'] as $f) {
-        wp_enqueue_style("db-$f", db_asset("$f.css"), [], (string) filemtime(__DIR__ . "/assets/$f.css"));
+        wp_enqueue_style("db-$f", db_asset("$f.css"), [], null);
     }
-    wp_enqueue_script('db-main', db_asset('main.js'), [], (string) filemtime(__DIR__ . '/assets/main.js'), ['strategy' => 'defer', 'in_footer' => true]);
+    wp_enqueue_script('db-main', db_asset('main.js'), [], null, ['strategy' => 'defer', 'in_footer' => true]);
 });
+
+// LiteSpeed trên web thật thay ảnh bằng ô trống rồi mới tải sau, làm các lớp hình động hiện lệch nhịp: không áp dụng cho ảnh của theme.
+add_filter('litespeed_media_lazy_img_excludes', fn($ds) => array_merge((array) $ds, [get_template() . '/assets/']));
 
 // Website không bán hàng: không tải giao diện WooCommerce nếu plugin đang bật.
 add_filter('woocommerce_enqueue_styles', '__return_empty_array');

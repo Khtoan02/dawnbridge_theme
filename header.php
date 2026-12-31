@@ -24,14 +24,10 @@ $db_li = function (string $path, string $label, bool $on = false) use ($db_path)
   <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav class="menu" id="menu" aria-label="Menu chính"><ul>
     <?php $db_li('', 'Trang chủ'); $db_li('ve-chung-toi', 'Về DawnBridge'); ?>
-    <li><details<?php echo $db_path === 'san-pham' || isset(db_product_list()[$db_path]) ? ' class="on"' : ''; ?>><summary>Sản phẩm</summary><ul class="sub">
-      <?php $db_li('san-pham', 'Tất cả sản phẩm');
-      foreach (db_product_list() as $slug => [$name]) {
-          $site = db_product_site($slug);
-          if ($site) printf('<li><a href="%s">%s</a></li>', esc_url($site), esc_html($name));
-          else $db_li($slug, $name);
-      } ?>
-    </ul></details></li>
+    <li class="mega<?php echo $db_path === 'san-pham' || isset(db_product_list()[$db_path]) ? ' on' : ''; ?>">
+      <a class="mega-nut" href="<?php echo esc_url(db_url('san-pham')); ?>"<?php echo $db_path === 'san-pham' ? ' aria-current="page"' : ''; ?>>Sản phẩm</a>
+      <?php db_mega($db_path); ?>
+    </li>
     <?php $db_li('chuyen-gia', 'Chuyên gia'); $db_li('tai-nguyen', 'Tài nguyên', is_single() || is_category() || is_home()); $db_li('lien-he', 'Liên hệ'); ?>
   </ul></nav>
 </div></header>

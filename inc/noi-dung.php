@@ -12,8 +12,9 @@ function db_product_list(): array {
     ];
 }
 
+/** Link file trong assets, kèm ngày sửa để đổi file là trình duyệt tải bản mới. */
 function db_asset(string $path): string {
-    return get_template_directory_uri() . '/assets/' . $path;
+    return get_template_directory_uri() . "/assets/$path?v=" . (int) @filemtime(get_template_directory() . "/assets/$path");
 }
 
 function db_url(string $path = ''): string {
@@ -46,8 +47,14 @@ function db_social(string $sep = ' &nbsp; '): void {
 function db_img(string $file, string $alt = '', string $class = '', bool $eager = false): void {
     $path = get_template_directory() . "/assets/img/$file";
     $size = getimagesize($path) ?: [0, 0];
-    printf('<img src="%s" alt="%s" class="%s" width="%d" height="%d" %s>', esc_url(db_asset("img/$file") . '?ver=' . filemtime($path)),
+    printf('<img src="%s" alt="%s" class="%s" width="%d" height="%d" %s>', esc_url(db_asset("img/$file")),
         esc_attr($alt), esc_attr($class), $size[0], $size[1], $eager ? 'fetchpriority="high"' : 'loading="lazy"');
+}
+
+/** Slogan của sản phẩm, giữ đúng chỗ xuống dòng, bọc trong thẻ $tag. */
+function db_slogan(string $slug, string $tag): string {
+    $dong = array_filter(explode('<br>', db_sp($slug)['slogan'] ?? ''));
+    return $dong ? "<$tag>" . implode('<br>', array_map(fn($d) => esc_html(wp_strip_all_tags($d)), $dong)) . "</$tag>" : '';
 }
 
 function db_products(string $skip = '', bool $big = false): void {
@@ -55,11 +62,22 @@ function db_products(string $skip = '', bool $big = false): void {
     printf('<div class="prods%s" style="--d:%d">', $big ? ' big' : '', count($list));
     foreach ($list as $slug => [$name, $color]) {
         $site = db_product_site($slug);
-        printf('<a class="prod" style="--c:%s" href="%s"><span class="pic">', esc_attr($color), esc_url($site ?: db_url($slug)));
-        db_img("sp-$slug.webp", $name);
-        printf('</span><h3>%s</h3><span class="soon">%s</span></a>', esc_html($name), $site ? 'Xem website' : (db_sp($slug) ? 'Tìm hiểu thêm' : 'Sắp ra mắt'));
+        printf('<a class="prod" data-sp="%s" style="--c:%s" href="%s"><span class="pic">', esc_attr($slug), esc_attr($color), esc_url($site ?: db_url($slug)));
+        db_img("sp-$slug.webp", '');
+        printf('</span><h3>%s</h3>%s<span class="soon">%s</span></a>', esc_html($name), db_slogan($slug, 'p'), $site ? 'Xem website' : (db_sp($slug) ? 'Tìm hiểu thêm' : 'Sắp ra mắt'));
     }
     echo '</div>';
+}
+
+/** Bốn thẻ sản phẩm trong menu Sản phẩm: di chuột vào là hiện. */
+function db_mega(string $path = ''): void {
+    echo '<div class="mega-khung"><ul class="wrap">';
+    foreach (db_product_list() as $slug => [$name, $color]) {
+        printf('<li><a class="mega-the" data-sp="%s" style="--c:%s" href="%s"%s><span class="mega-anh">', esc_attr($slug), esc_attr($color), esc_url(db_product_site($slug) ?: db_url($slug)), $path === $slug ? ' aria-current="page"' : '');
+        db_img("sp-$slug.webp");
+        printf('</span><span class="mega-chu"><b>%s</b>%s</span></a></li>', esc_html($name), db_slogan($slug, 'small'));
+    }
+    echo '</ul></div>';
 }
 
 /** Một thẻ bài viết, dùng trong vòng lặp. */
